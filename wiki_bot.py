@@ -12,7 +12,7 @@ def get_random_wiki_article():
         "rnnamespace": "0", "rnlimit": "1"
     }
     try:
-        response = requests.get(url, params=params, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}, timeout=10)
+        response = requests.get(url, params=params, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'}, timeout=10)
         data = response.json()
         if "query" in data and "random" in data["query"]:
             title = data["query"]["random"][0]["title"]
