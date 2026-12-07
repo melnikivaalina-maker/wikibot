@@ -1,0 +1,20 @@
+name: Daily Wiki Bot
+on:
+  schedule:
+    # Время в UTC! 7 утра по Москве = 4 утра UTC.
+    - cron: '0 4 * * *' 
+  workflow_dispatch: # Кнопка для ручного запуска
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python wiki_bot.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
