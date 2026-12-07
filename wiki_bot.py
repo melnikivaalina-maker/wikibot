@@ -27,11 +27,10 @@ def get_random_wiki_article():
 
 def send_telegram_message(text):
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    payload = {"chat_id": CHAT_ID, "text": text}
     try:
-        for user_id in CHAT_ID.split(','):
-            payload = {"chat_id": user_id.strip(), "text": text}
-            requests.post(url, data=payload, timeout=10)
-        print("Сообщения отправлены!")
+        requests.post(url, data=payload, timeout=10)
+        print("Сообщение отправлено!")
     except Exception as e:
         print(f"Ошибка Telegram: {e}")
 
